@@ -75,11 +75,7 @@ function normalizeProgress(position: number, isPlaying: boolean): number {
 
   // Reset on first read, track change, or while paused — the predicted clock
   // only makes sense while actively playing.
-  if (
-    !predictedProgress ||
-    predictedProgress.TrackId !== trackId ||
-    !isPlaying
-  ) {
+  if (!predictedProgress || predictedProgress.TrackId !== trackId || !isPlaying) {
     predictedProgress = { TrackId: trackId, Position: measured, UpdatedAt: now };
     return measured;
   }
@@ -173,11 +169,8 @@ export const requestPositionSync = () => {
           let stateJumped = false;
           if (Number.isFinite(stateReading)) {
             if (lastStateReading?.WasPlaying && isPlaying) {
-              const expected =
-                lastStateReading.Position + (sampledAt - lastStateReading.ReadAt);
-              stateJumped =
-                Math.abs(stateReading - expected) >
-                LOCAL_ANCHOR_RESYNC_THRESHOLD;
+              const expected = lastStateReading.Position + (sampledAt - lastStateReading.ReadAt);
+              stateJumped = Math.abs(stateReading - expected) > LOCAL_ANCHOR_RESYNC_THRESHOLD;
             }
             lastStateReading = {
               Position: stateReading,

@@ -36,11 +36,7 @@ export default function SettingsPanel({ onOpenExperiments }: { onOpenExperiments
       <PlaybackSection query={query} sectionFilter={sectionFilter} />
       <AppearanceSection query={query} sectionFilter={sectionFilter} />
       <InterfaceSection query={query} sectionFilter={sectionFilter} />
-      <ExperimentsSection
-        query={query}
-        sectionFilter={sectionFilter}
-        onOpen={onOpenExperiments}
-      />
+      <ExperimentsSection query={query} sectionFilter={sectionFilter} onOpen={onOpenExperiments} />
       <DeveloperSection query={query} sectionFilter={sectionFilter} />
       <CacheSection query={query} sectionFilter={sectionFilter} />
     </div>

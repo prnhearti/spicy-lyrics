@@ -5,12 +5,14 @@ import { useTracks } from "./hooks/useTracks";
 import { useCurrentUri } from "./hooks/useCurrentUri";
 import { SearchBar } from "./components/SearchBar";
 import { TrackRow } from "./components/TrackRow";
-import { IconButton } from "./components/IconButton";
-import { UploadIcon, ResetIcon } from "./components/Icons";
+import { IconButton } from "../../Styling/IconButton.tsx";
+import { UploadIcon, ResetIcon, EditIcon } from "./components/Icons";
 import { SpotifyPlayer } from "../../Global/SpotifyPlayer";
 import fetchLyrics from "../../../utils/Lyrics/fetchLyrics";
 import ApplyLyrics from "../../../utils/Lyrics/Global/Applyer";
 import { $currentLyricsData } from "../../../utils/stores";
+import Session from "../../../components/Global/Session.ts";
+import { PopupModal } from "../../Modal.ts";
 
 type LyricsDBPanelProps = {
   onUploadClick: () => void;
@@ -108,6 +110,15 @@ export default function LyricsDBPanel({ onUploadClick }: LyricsDBPanelProps) {
           variant="primary"
           onClick={onUploadClick}
         />
+        <IconButton
+          icon={<EditIcon size={14} />}
+          label="Create TTML"
+          variant="default"
+          onClick={() => {
+            PopupModal.hide();
+            Session.Navigate({ pathname: "/SpicyLyrics/CreateTTMLs" });
+          }}
+        />
       </div>
 
       <div className="sl-ldb-list">
@@ -125,9 +136,21 @@ export default function LyricsDBPanel({ onUploadClick }: LyricsDBPanelProps) {
           ))
         ) : filtered.length === 0 ? (
           <div className="sl-ldb-empty">
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M20 8v14M20 27.5v1" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-              <circle cx="20" cy="20" r="16.5" stroke="currentColor" strokeWidth="2"/>
+            <svg
+              width="40"
+              height="40"
+              viewBox="0 0 40 40"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M20 8v14M20 27.5v1"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <circle cx="20" cy="20" r="16.5" stroke="currentColor" strokeWidth="2" />
             </svg>
             <p>{query.trim() ? "No matching entries" : "No lyrics saved yet"}</p>
           </div>

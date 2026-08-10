@@ -5,6 +5,7 @@
     "": {
       "name": "spicy-lyrics",
       "dependencies": {
+        "@applemusic-like-lyrics/ttml": "^1.0.1",
         "@kawarp/core": "^1.2.0",
         "@nanostores/react": "^1.1.0",
         "@spicemod/creator": "^0.0.35",
@@ -42,6 +43,8 @@
     "@spicemod/creator": "0.0.35",
   },
   "packages": {
+    "@applemusic-like-lyrics/ttml": ["@applemusic-like-lyrics/ttml@1.0.1", "", {}, "sha512-xhLajMI9Jm+Etv99GbK5Fx8wqa5m9wnS3kCqOTBUy9imjsah2PrV1XyCc6LBssPhEFcQt2SrFNQlwT6GZwpY7A=="],
+
     "@babel/runtime": ["@babel/runtime@7.29.2", "", {}, "sha512-JiDShH45zKHWyGe4ZNVRrCjBz8Nh9TMmZG1kh4QTK8hCBTWBi8Da+i7s1fJw7/lYpM4ccepSNfqzZ/QvABBi5g=="],
 
     "@bufbuild/protobuf": ["@bufbuild/protobuf@2.11.0", "", {}, "sha512-sBXGT13cpmPR5BMgHE6UEEfEaShh5Ror6rfN3yEK5si7QVrtZg8LEPQb0VVhiLRUslD2yLnXtnRzG035J/mZXQ=="],

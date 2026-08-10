@@ -1,9 +1,5 @@
 import { useStore } from "@nanostores/react";
-import {
-  $experiment,
-  EXPERIMENTS,
-  type RegisteredExperiment,
-} from "../../../utils/experiments.ts";
+import { $experiment, EXPERIMENTS, type RegisteredExperiment } from "../../../utils/experiments.ts";
 import { Row, Toggle } from "./components.tsx";
 
 /**

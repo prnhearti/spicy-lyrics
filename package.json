@@ -4,12 +4,13 @@
   "scripts": {
     "sc": "spicetify-creator",
     "dev": "spicetify-creator dev",
-    "build": "spicetify-creator build",
+    "build": "oxfmt && spicetify-creator build && cp C:/Users/unatried/Documents/spicy-lyrics-create-ttml/dist/spicy-lyrics.js C:/Users/unatried/AppData/Roaming/spicetify/Extensions/spicy-lyrics.js && spicetify apply",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt"
   },
   "dependencies": {
+    "@applemusic-like-lyrics/ttml": "^1.0.1",
     "@kawarp/core": "^1.2.0",
     "@nanostores/react": "^1.1.0",
     "@spicemod/creator": "^0.0.35",

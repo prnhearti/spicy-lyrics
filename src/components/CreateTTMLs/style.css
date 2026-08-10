@@ -1,0 +1,68 @@
+#CreateTTMLsPage {
+  position: absolute;
+  inset: 0;
+}
+
+.sl-ttml-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sl-ttml-tabpage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sl-ttml-topbar .separator {
+  width: 4px;
+  border-radius: 8px;
+  height: 33px;
+  background: rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+
+.sl-ttml-topbar {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  padding: 0 8px;
+  width: 100%;
+  height: 48px;
+}
+
+.sl-ttml-topbar__left,
+.sl-ttml-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 1.25px;
+}
+
+.sl-ttml-topbar__right {
+  margin-left: auto;
+}
+
+.sl-ttml-save {
+  background-color: #7c94e9;
+}
+
+.sl-ttml-topbar .sl-ldb-icon-btn {
+  margin: 5px;
+}
+
+.sl-ttml-preview-wrap {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.sl-ttml-preview-wrap #SpicyLyricsPage.CardMode .ContentBox .NowBar,
+.sl-ttml-preview-wrap #SpicyLyricsPage.CardMode .ViewControls {
+  display: none !important;
+}
+
+.sl-ttml-preview-wrap .spicy-dynamic-bg {
+  z-index: -1;
+}

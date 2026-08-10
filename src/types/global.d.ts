@@ -7,5 +7,4 @@ declare global {
   declare const __SLdev__m: boolean;
 }
 
-
 export {};

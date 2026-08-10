@@ -42,7 +42,7 @@ User-facing feature flags, shown in Settings → Experiments. Use one whenever a
 
 **Implementing one — prefer CSS.** Set `pageClass` and the class is kept in sync on `#SpicyLyricsPage`; write the new look under `#SpicyLyricsPage.Exp_Foo` and the old under `#SpicyLyricsPage:not(.Exp_Foo)`. Toggling is then free and needs no JS.
 
-Only when the *markup* differs (CSS alone can't get you there) read the flag in TS:
+Only when the _markup_ differs (CSS alone can't get you there) read the flag in TS:
 
 ```ts
 import { isExperimentEnabled } from "../../utils/experiments.ts";

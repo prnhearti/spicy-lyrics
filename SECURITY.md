@@ -23,6 +23,7 @@ for your report, you may contact us via email.
 **Email:** hi@spicylyrics.org
 
 Please include:
+
 - A clear description of the issue
 - Steps to reproduce (if applicable)
 - Potential impact

@@ -31,13 +31,41 @@ export default function InterfaceSection({ query, sectionFilter }: Props) {
 
   if (sectionFilter !== "All" && sectionFilter !== SECTION_NAME) return null;
 
-  const r2 = matches(query, "Lock Media Box Size in Compact Mode", "Prevent the media box from resizing when Forced Compact Mode is active.");
-  const r3 = matches(query, "Disable Popup Lyrics Window", "Prevent lyrics from opening in a floating popup window.");
-  const r4 = matches(query, "Lyrics Controls Position", "Where the lyrics view controls (play, scroll, etc.) appear.");
-  const r5 = matches(query, "Timeline Outside Media Box", "Display the playback timeline outside the media box, in the NowBar header. Stays inside the media box in Compact Mode or PIP.");
-  const r6 = matches(query, "Hide NPV Lyrics When No Lyrics Are Available", "Remove the lyrics card from the Now Playing sidebar while the current song has no lyrics, instead of showing a notice. It comes back on the next song that has them.");
-  const r7 = matches(query, "Disable NPV Lyrics", "Never show the lyrics card in the Now Playing sidebar.");
-  const r8 = matches(query, "Volume Slider", "Show a volume control on the album artwork in Fullscreen, Cinema View and Popup Lyrics.");
+  const r2 = matches(
+    query,
+    "Lock Media Box Size in Compact Mode",
+    "Prevent the media box from resizing when Forced Compact Mode is active."
+  );
+  const r3 = matches(
+    query,
+    "Disable Popup Lyrics Window",
+    "Prevent lyrics from opening in a floating popup window."
+  );
+  const r4 = matches(
+    query,
+    "Lyrics Controls Position",
+    "Where the lyrics view controls (play, scroll, etc.) appear."
+  );
+  const r5 = matches(
+    query,
+    "Timeline Outside Media Box",
+    "Display the playback timeline outside the media box, in the NowBar header. Stays inside the media box in Compact Mode or PIP."
+  );
+  const r6 = matches(
+    query,
+    "Hide NPV Lyrics When No Lyrics Are Available",
+    "Remove the lyrics card from the Now Playing sidebar while the current song has no lyrics, instead of showing a notice. It comes back on the next song that has them."
+  );
+  const r7 = matches(
+    query,
+    "Disable NPV Lyrics",
+    "Never show the lyrics card in the Now Playing sidebar."
+  );
+  const r8 = matches(
+    query,
+    "Volume Slider",
+    "Show a volume control on the album artwork in Fullscreen, Cinema View and Popup Lyrics."
+  );
 
   if (!r2 && !r3 && !r4 && !r5 && !r6 && !r7 && !r8) return null;
 
@@ -55,11 +83,11 @@ export default function InterfaceSection({ query, sectionFilter }: Props) {
       )}
 
       {r3 && (
-        <Row label="Disable Popup Lyrics Window" description="Prevent lyrics from opening in a floating popup window.">
-          <Toggle
-            checked={!popupLyricsAllowed}
-            onChange={(v) => $popupLyricsAllowed.set(!v)}
-          />
+        <Row
+          label="Disable Popup Lyrics Window"
+          description="Prevent lyrics from opening in a floating popup window."
+        >
+          <Toggle checked={!popupLyricsAllowed} onChange={(v) => $popupLyricsAllowed.set(!v)} />
         </Row>
       )}
 

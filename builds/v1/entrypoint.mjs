@@ -1,17 +1,13 @@
 const PublicStorageUrls = [
   "https://public.storage.spicylyrics.org/spicy-lyrics",
-  "https://lcgateway.ps-ec1.spikerko.org/spicy-lyrics"
+  "https://lcgateway.ps-ec1.spikerko.org/spicy-lyrics",
 ];
 
-const ApiHosts = [
-  "api.spicylyrics.org",
-  "coregateway.spicylyrics.org",
-  "lcgateway.spikerko.org"
-];
+const ApiHosts = ["api.spicylyrics.org", "coregateway.spicylyrics.org", "lcgateway.spikerko.org"];
 
 const getVersionFromHost = (host) =>
-  fetch(`https://${host}/version`).then(response => {
-    if (!response.ok) throw new Error('Bad response');
+  fetch(`https://${host}/version`).then((response) => {
+    if (!response.ok) throw new Error("Bad response");
     return response.text();
   });
 
@@ -21,7 +17,7 @@ const tryApiHosts = (hosts, idx = 0) => {
     return;
   }
   getVersionFromHost(hosts[idx])
-    .then(version => tryPublicStorageUrls(PublicStorageUrls, version))
+    .then((version) => tryPublicStorageUrls(PublicStorageUrls, version))
     .catch(() => tryApiHosts(hosts, idx + 1));
 };
 
@@ -30,8 +26,7 @@ const tryPublicStorageUrls = (urls, version, idx = 0) => {
     setTimeout(() => tryPublicStorageUrls(urls, version), 2000);
     return;
   }
-  load(urls[idx], version)
-    .catch(() => tryPublicStorageUrls(urls, version, idx + 1));
+  load(urls[idx], version).catch(() => tryPublicStorageUrls(urls, version, idx + 1));
 };
 
 const load = async (baseUrl, version) => {

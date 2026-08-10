@@ -129,8 +129,15 @@ sl-generic-modal.SpicyLyricsModal .sl-modal-overlay .sl-ldb-root {
     }
 
     @keyframes sl-ldb-pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.55; transform: scale(0.92); }
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.55;
+        transform: scale(0.92);
+      }
     }
 
     .sl-ldb-row__artists {
@@ -171,91 +178,12 @@ sl-generic-modal.SpicyLyricsModal .sl-modal-overlay .sl-ldb-root {
   }
 
   @keyframes sl-ldb-shimmer {
-    0%, 100% { opacity: 0.5; }
-    50% { opacity: 1; }
-  }
-}
-
-/* ── Icon button (shared) ──────────────────────────────────── */
-sl-generic-modal.SpicyLyricsModal .sl-modal-overlay .sl-ldb-icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  height: 36px;
-  padding: 0 14px;
-  border: none;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  font-size: var(--text-caption-size) !important;
-  font-weight: var(--w-semibold);
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  transition:
-    background var(--dur-fast) var(--ease-standard),
-    box-shadow var(--dur-fast) var(--ease-standard),
-    color var(--dur-fast) var(--ease-standard),
-    transform 0.12s ease;
-
-  /* Icon-only variant — no label, becomes a square */
-  &:not(:has(.sl-ldb-icon-btn__label)) {
-    width: 32px;
-    height: 32px;
-    padding: 0;
-  }
-
-  .sl-ldb-icon-btn__icon {
-    display: flex;
-    align-items: center;
-  }
-
-  &:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-
-  &:active:not(:disabled) {
-    transform: scale(0.97);
-  }
-
-  /* Default — flat tinted surface, hairline border */
-  &.sl-ldb-icon-btn--default {
-    background: var(--accent-tint-bg);
-    color: var(--color-text-secondary);
-    box-shadow: inset 0 0 0 1px var(--hairline);
-
-    &:hover:not(:disabled) {
-      background: var(--accent-tint-bg-hover);
-      color: var(--color-text-primary);
-      box-shadow: inset 0 0 0 1px var(--hairline-strong);
+    0%,
+    100% {
+      opacity: 0.5;
     }
-  }
-
-  /* Primary — solid accent fill, dark text on white. The only place in
-     the panel that uses the filled accent so it's unambiguous. */
-  &.sl-ldb-icon-btn--primary {
-    background: var(--accent);
-    color: var(--accent-on-fill);
-    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12);
-
-    &:hover:not(:disabled) {
-      background: var(--accent-hover);
-    }
-  }
-
-  /* Danger — real warm desaturated red. Tinted background + tinted
-     border + warm text gives a clear visual escalation from the
-     neutral default state, so the second click of a destructive
-     two-step lands on a surface that looks unmistakably different. */
-  &.sl-ldb-icon-btn--danger {
-    background: rgba(255, 110, 110, 0.1);
-    color: var(--color-status-danger);
-    box-shadow: inset 0 0 0 1px rgba(255, 110, 110, 0.22);
-
-    &:hover:not(:disabled) {
-      background: rgba(255, 110, 110, 0.16);
-      color: rgba(255, 130, 130, 0.92);
-      box-shadow: inset 0 0 0 1px rgba(255, 110, 110, 0.34);
+    50% {
+      opacity: 1;
     }
   }
 }
