@@ -67,7 +67,7 @@ export default function UploadTTMLModal({ onBack, onDone }: UploadTTMLModalProps
             return;
           }
           const dataToSave = {
-            ...result?.Result,
+            ...result,
             uri,
           };
           await ProcessLyrics(dataToSave);

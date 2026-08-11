@@ -1,6 +1,7 @@
 import { dbPromise, ObjectStores } from "../../db";
 import Logger from "../../Logger";
 import { ParseTTML } from "./parseTTML";
+import { ProcessLyrics } from "../ProcessLyrics";
 
 const logger = new Logger("Local Lyrics Manager");
 
@@ -35,10 +36,12 @@ async function get(uri: string): Promise<any | null> {
       return null;
     }
 
-    const result = "Result" in parsed ? (parsed as Record<string, unknown>).Result : undefined;
-    return result && typeof result === "object" && result !== null
-      ? Object.assign({}, result as object, { source: "ldb" })
-      : null;
+    // Language detection and transliteration used to happen server-side; now
+    // that parsing is local, run the post-processing here so local-DB lyrics
+    // get the same Language / TransliteratedText / HasTransliterations flags.
+    await ProcessLyrics(parsed);
+
+    return Object.assign({}, parsed, { source: "ldb" });
   } catch (error) {
     logCaught("get", error, { uri });
     return null;

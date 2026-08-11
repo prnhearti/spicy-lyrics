@@ -1,16 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@nanostores/react";
-import { $document } from "../../state/store";
-import PageView, { skipLiveLyricsFetch } from "../../../Pages/PageView.ts";
+import { $ttml } from "../../state/store";
+import PageView from "../../../Pages/PageView.ts";
 import ApplyDynamicBackground, { KawarpMap } from "../../../DynamicBG/dynamicBackground.ts";
 import ApplyLyrics from "../../../../utils/Lyrics/Global/Applyer.ts";
-import { generateTTMLString } from "../../lib/ttml";
-import { ParseTTML } from "../../../../utils/Lyrics/manager/parseTTML";
+import { ParseTTML, TTMLGenerator } from "../../../../utils/Lyrics/manager/parseTTML.ts";
 
 const BG_TAG = "ttml-preview-bg";
 
 export default function PreviewTab() {
-  const document_ = useStore($document);
+  const ttml = useStore($ttml);
   const wrapRef = useRef<HTMLDivElement>(null);
   const mountRef = useRef<HTMLDivElement>(null);
   const [pipelineReady, setPipelineReady] = useState(false);
@@ -47,27 +46,21 @@ export default function PreviewTab() {
   }, []);
 
   useEffect(() => {
-    if (!document_ || !pipelineReady) return;
+    if (!ttml || !pipelineReady) return;
 
     const timer = setTimeout(async () => {
-      const ttmlString = generateTTMLString(document_);
-      const parsed = await ParseTTML(ttmlString);
-      const result =
-        parsed && typeof parsed === "object" && "Result" in parsed
-          ? (parsed as Record<string, unknown>).Result
-          : null;
+      const ttmlString = TTMLGenerator.generate(ttml);
+      const result = await ParseTTML(ttmlString);
 
-      ApplyLyrics(result ? [result as object, 200] : ["unknown-error", 500], {
-        source: "external",
-      });
+      ApplyLyrics(result ? [result, 200] : ["unknown-error", 500]);
     }, 400);
 
     return () => clearTimeout(timer);
-  }, [document_, pipelineReady]);
+  }, [ttml, pipelineReady]);
 
   return (
-    <div ref={wrapRef} class="sl-ttml-preview-wrap">
-      <div ref={mountRef} class="sl-ttml-preview-mount" />
+    <div ref={wrapRef} className="sl-ttml-preview-wrap">
+      <div ref={mountRef} className="sl-ttml-preview-mount" />
     </div>
   );
 }

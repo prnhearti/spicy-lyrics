@@ -7,6 +7,7 @@ import { Query } from "../API/Query.ts";
 import { ProcessLyrics } from "./ProcessLyrics.ts";
 import Logger from "../Logger.ts";
 import { LocalLyricsManager } from "./manager/index.ts";
+import { ParseTTML } from "./manager/parseTTML.ts";
 import { LyricsQueueRetry } from "./LyricsQueueRetry.ts";
 import { GetExpireStore } from "../../modules/Store.ts";
 import { SLObjPack } from "../objpack.ts";
@@ -235,7 +236,21 @@ export default async function fetchLyrics(uri: string): Promise<[object | string
       return ["status-not-200", status];
     }
 
-    const lyrics = lyricsPacker.unpack(lyricsQuery.data) as any;
+    const unpacked = lyricsPacker.unpack(lyricsQuery.data) as any;
+
+    // The online DB serves the raw TTML for locally-stored lyrics; parse it
+    // client-side instead of round-tripping through the server's parser. An
+    // object payload is the legacy internal format and passes through as-is.
+    let lyrics: any = unpacked;
+    if (typeof unpacked === "string" && unpacked.trimStart().startsWith("<")) {
+      lyrics = await ParseTTML(unpacked);
+      if (lyrics == null) {
+        HideLoaderContainer();
+        $currentlyFetching.set(false);
+        return ["lyrics-not-found", 404];
+      }
+      lyrics.source = "spl";
+    }
 
     if (lyrics === null || lyrics === undefined || lyrics === "") {
       HideLoaderContainer();
